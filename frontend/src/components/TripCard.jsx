@@ -24,11 +24,28 @@ const DESTINATION_COVERS = [
     url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
   },
   {
-    keywords: ["dharamshala", "mcleodganj", "bir", "billing", "palampur", "dalhousie"],
+    keywords: [
+      "kangra",
+      "dharamshala",
+      "mcleodganj",
+      "bir",
+      "billing",
+      "palampur",
+      "dalhousie",
+      "himachal",
+    ],
     url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
   },
   {
-    keywords: ["rishikesh", "mussoorie", "dehradun", "lansdowne", "auli", "kedarnath", "badrinath"],
+    keywords: [
+      "rishikesh",
+      "mussoorie",
+      "dehradun",
+      "lansdowne",
+      "auli",
+      "kedarnath",
+      "badrinath",
+    ],
     url: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80",
   },
   {
@@ -63,12 +80,22 @@ function getSmartCoverImage(trip) {
     return trip.coverImage.trim();
   }
 
-  const hay = `${trip?.destination || ""} ${trip?.title || ""}`.toLowerCase();
-  const matched = DESTINATION_COVERS.find((item) =>
-    item.keywords.some((kw) => hay.includes(kw))
+  // Pehle sirf destination check karega taaki Kangra mein Shimla ki photo na aaye
+  const destText = (trip?.destination || "").toLowerCase();
+  const destMatch = DESTINATION_COVERS.find((item) =>
+    item.keywords.some((kw) => destText.includes(kw))
   );
-  if (matched) {
-    return matched.url;
+  if (destMatch) {
+    return destMatch.url;
+  }
+
+  // Agar destination match na ho toh title check karega
+  const titleText = (trip?.title || "").toLowerCase();
+  const titleMatch = DESTINATION_COVERS.find((item) =>
+    item.keywords.some((kw) => titleText.includes(kw))
+  );
+  if (titleMatch) {
+    return titleMatch.url;
   }
 
   const vibe = trip?.vibeTag || "Roadtrip";
@@ -81,11 +108,11 @@ function formatDateRange(startDate, endDate) {
   const start = new Date(startDate).toLocaleDateString("en-IN", opts);
   if (!endDate) return start;
   const end = new Date(endDate).toLocaleDateString("en-IN", opts);
-  return `${start} – ${end}`;
+  return `${start} - ${end}`;
 }
 
 export default function TripCard({ trip }) {
-  const vibe = trip.vibeTag || "Roadtrip";
+  const vibe = trip?.vibeTag || "Roadtrip";
   const resolvedCover = getSmartCoverImage(trip);
   const [imgSrc, setImgSrc] = useState(resolvedCover);
 
@@ -93,16 +120,16 @@ export default function TripCard({ trip }) {
     setImgSrc(resolvedCover);
   }, [resolvedCover]);
 
-  const maxSeats = trip.maxSquadSize || 5;
-  const filledSeats = Array.isArray(trip.members) ? trip.members.length : 1;
+  const maxSeats = trip?.maxSquadSize || 5;
+  const filledSeats = Array.isArray(trip?.members) ? trip.members.length : 1;
   const openSeats = Math.max(maxSeats - filledSeats, 0);
 
   return (
-    <Link to={`/trips/${trip._id}`} className="trip-card fade-in">
+    <Link to={`/trips/${trip?._id}`} className="trip-card fade-in">
       <div className="trip-cover">
         <img
           src={imgSrc}
-          alt={trip.destination || trip.title}
+          alt={trip?.destination || trip?.title}
           loading="lazy"
           onError={() => setImgSrc(VIBE_COVERS.Default)}
         />
@@ -116,21 +143,21 @@ export default function TripCard({ trip }) {
       <div className="trip-content">
         <div className="trip-dest">
           <MapPin size={13} />
-          {trip.destination}
+          {trip?.destination}
         </div>
-        <h3 className="trip-title">{trip.title}</h3>
+        <h3 className="trip-title">{trip?.title}</h3>
         <p className="trip-desc">
-          {trip.description ||
+          {trip?.description ||
             "Looking for easygoing co-travelers to split stays, cabs, and local experiences."}
         </p>
 
         <div className="trip-footer">
           <span className="trip-date">
             <Calendar size={13} />
-            {formatDateRange(trip.startDate, trip.endDate)}
+            {formatDateRange(trip?.startDate, trip?.endDate)}
           </span>
           <span className="trip-budget">
-            ₹{Number(trip.budgetPerPerson || 0).toLocaleString("en-IN")}
+            ₹{Number(trip?.budgetPerPerson || 0).toLocaleString("en-IN")}
           </span>
         </div>
       </div>
