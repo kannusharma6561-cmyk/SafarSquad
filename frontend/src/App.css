@@ -373,3 +373,207 @@ button:active {
     width: 100%;
   }
 }
+
+
+
+
+
+
+/* =========================================
+   6. SAFARBOT AI CHATBOT WIDGET
+   ========================================= */
+.safarbot-wrapper {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.safarbot-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #14362b;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(20, 54, 43, 0.35);
+}
+
+.safarbot-window {
+  width: 350px;
+  max-width: calc(100vw - 32px);
+  height: 440px;
+  max-height: 72vh;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeSlideUp 0.22s ease both;
+}
+
+.safarbot-header {
+  background: #14362b;
+  color: #ffffff;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.safarbot-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.safarbot-title strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.safarbot-title span {
+  display: block;
+  font-size: 0.74rem;
+  opacity: 0.8;
+}
+
+.safarbot-close {
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 5px;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.safarbot-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8f7f3;
+}
+
+.safarbot-bubble {
+  max-width: 85%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.safarbot-bubble.bot {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #1f2421;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom-left-radius: 4px;
+}
+
+.safarbot-bubble.user {
+  align-self: flex-end;
+  background: #14362b;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.safarbot-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.8;
+}
+
+@keyframes spinAnim {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-icon {
+  animation: spinAnim 0.9s linear infinite;
+}
+
+.safarbot-chips {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.safarbot-chip {
+  white-space: nowrap;
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 54, 43, 0.25);
+  background: #f3f7f5;
+  color: #14362b;
+  cursor: pointer;
+}
+
+.safarbot-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.safarbot-input-row input {
+  flex: 1;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.88rem !important;
+  outline: none;
+}
+
+.safarbot-input-row button {
+  background: #14362b;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.safarbot-input-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .safarbot-wrapper {
+    bottom: 14px;
+    right: 14px;
+  }
+
+  .safarbot-window {
+    width: calc(100vw - 28px);
+    height: 68vh;
+  }
+}

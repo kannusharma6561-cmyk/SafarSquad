@@ -1,7 +1,9 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import TravelChatbot from "./components/TravelChatbot";
 import ProtectedRoute from "./components/ProtectedRoute";
 import HomePage from "./pages/HomePage";
 import AuthPage from "./pages/AuthPage";
@@ -10,10 +12,19 @@ import TripDetailPage from "./pages/TripDetailPage";
 import ProfilePage from "./pages/ProfilePage";
 import "./App.css";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <div className="app-shell">
           <Navbar />
           <div className="app-main">
@@ -40,6 +51,7 @@ export default function App() {
             </Routes>
           </div>
           <Footer />
+          <TravelChatbot />
         </div>
       </BrowserRouter>
     </AuthProvider>
